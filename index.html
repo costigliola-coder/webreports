@@ -1,13 +1,495 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My First Page</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Training Command Centre — FY 2024–25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --g: #4ade80;
+    --gd: #16a34a;
+    --gm: #22c55e;
+    --gdim: #166534;
+    --bg0: #030a04;
+    --bg1: #071209;
+    --bg2: #0c1f0f;
+    --bg3: #112915;
+    --border: rgba(74,222,128,0.18);
+    --border-bright: rgba(74,222,128,0.4);
+    --text: #d1fae5;
+    --muted: #6ee7b7;
+    --dim: #34d399;
+  }
+
+  html, body {
+    background: var(--bg0);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(74,222,128,0.06) 0%, transparent 70%),
+      var(--bg0);
+  }
+
+  .scanline {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 999;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 2px,
+      rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px
+    );
+  }
+
+  .wr-root {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 24px;
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border-bright);
+    padding-bottom: 14px; margin-bottom: 26px;
+  }
+
+  .header-left { display: flex; align-items: center; gap: 14px; }
+
+  .pulse-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--g);
+    box-shadow: 0 0 0 0 rgba(74,222,128,0.6);
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0   rgba(74,222,128,0.6); }
+    70%  { box-shadow: 0 0 0 8px rgba(74,222,128,0);   }
+    100% { box-shadow: 0 0 0 0   rgba(74,222,128,0);   }
+  }
+
+  .title-block h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 700; letter-spacing: 3px;
+    color: var(--g); text-transform: uppercase;
+  }
+
+  .title-block p {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; color: var(--muted); letter-spacing: 2px; margin-top: 3px;
+  }
+
+  .header-right {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; color: var(--dim); text-align: right; line-height: 1.7;
+  }
+
+  /* ── Section label ── */
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; letter-spacing: 3px; color: var(--gd);
+    text-transform: uppercase; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::before { content: '//'; opacity: 0.5; }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  /* ── KPI Cards ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px; margin-bottom: 26px;
+  }
+
+  .kpi-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--gd);
+    padding: 14px 16px;
+    position: relative; overflow: hidden;
+  }
+
+  .kpi-card::after {
+    content: ''; position: absolute; bottom: 0; right: 0;
+    width: 40px; height: 40px;
+    background: radial-gradient(circle, rgba(74,222,128,0.08), transparent);
+  }
+
+  .kpi-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px; letter-spacing: 2px; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+
+  .kpi-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 34px; font-weight: 700; color: var(--g); line-height: 1;
+  }
+
+  .kpi-unit {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; color: var(--dim); margin-top: 4px;
+  }
+
+  .kpi-bar { height: 2px; background: var(--bg3); margin-top: 10px; overflow: hidden; }
+
+  .kpi-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--gdim), var(--g));
+    transition: width 1.5s ease;
+  }
+
+  /* ── Two-col layout ── */
+  .two-col {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-bottom: 26px;
+  }
+
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--bg1);
+    border: 1px solid var(--border);
+    padding: 18px;
+  }
+
+  .panel-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 2px;
+    color: var(--g); text-transform: uppercase; margin-bottom: 16px;
+  }
+
+  /* ── Branch bars ── */
+  .branch-row {
+    display: grid; grid-template-columns: 110px 1fr 48px;
+    align-items: center; gap: 10px; margin-bottom: 11px;
+  }
+
+  .branch-name {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px; color: var(--muted); letter-spacing: 1px;
+  }
+
+  .bar-track { background: var(--bg3); height: 8px; }
+
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--gdim), var(--gm));
+    transition: width 1.4s ease;
+  }
+
+  .bar-val {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; color: var(--g); text-align: right;
+  }
+
+  /* ── Chart ── */
+  .chart-wrap { position: relative; width: 100%; height: 220px; }
+
+  /* ── Branch table ── */
+  .branch-table { width: 100%; border-collapse: collapse; margin-bottom: 26px; }
+
+  .branch-table th {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px; letter-spacing: 2px; color: var(--gd);
+    text-transform: uppercase; padding: 7px 10px; text-align: left;
+    border-bottom: 1px solid var(--border); background: var(--bg2);
+  }
+
+  .branch-table td {
+    padding: 9px 10px; font-size: 13px; color: var(--text);
+    border-bottom: 1px solid rgba(74,222,128,0.07);
+  }
+
+  .branch-table tr:hover td { background: rgba(74,222,128,0.03); }
+
+  .badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px; letter-spacing: 1px;
+    padding: 2px 6px; border: 1px solid;
+  }
+  .badge-hi  { border-color: #4ade80; color: #4ade80; }
+  .badge-mid { border-color: #facc15; color: #facc15; }
+  .badge-lo  { border-color: #f87171; color: #f87171; }
+
+  /* ── Intel panels ── */
+  .intel-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 14px; margin-bottom: 26px;
+  }
+
+  @media (max-width: 700px) { .intel-grid { grid-template-columns: 1fr; } }
+
+  .intel-panel {
+    background: var(--bg1); border: 1px solid var(--border); padding: 16px;
+  }
+
+  .intel-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; letter-spacing: 2px; color: var(--g);
+    text-transform: uppercase; margin-bottom: 12px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+
+  .intel-item { display: flex; gap: 10px; margin-bottom: 9px; align-items: flex-start; }
+
+  .intel-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; color: var(--gd); min-width: 18px; padding-top: 1px;
+  }
+
+  .intel-text { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ── Footer ── */
+  .footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 14px; border-top: 1px solid var(--border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px; color: rgba(74,222,128,0.35); letter-spacing: 2px;
+  }
+</style>
 </head>
 <body>
-  <h1>Hello, world</h1>
-  <p>This is my first HTML page.</p>
-  <a href="https://example.com">Visit a website</a>
+
+<div class="scanline"></div>
+
+<div class="wr-root">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <div class="pulse-dot"></div>
+      <div class="title-block">
+        <h1>Training Command Centre</h1>
+        <p>FINANCIAL YEAR 2024–25 // OPERATIONAL OVERVIEW // CLASSIFIED: INTERNAL</p>
+      </div>
+    </div>
+    <div class="header-right">
+      STATUS: ACTIVE<br>
+      DEPT: TRAINING OPS<br>
+      FY END: 31 MAR 2025
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="section-label">Department-wide KPIs</div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Courses Taught</div>
+      <div class="kpi-value" id="kv1">0</div>
+      <div class="kpi-unit">TOTAL PROGRAMMES</div>
+      <div class="kpi-bar"><div class="kpi-bar-fill" style="width:88%"></div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Teaching Hours</div>
+      <div class="kpi-value" id="kv2">0</div>
+      <div class="kpi-unit">HOURS LOGGED</div>
+      <div class="kpi-bar"><div class="kpi-bar-fill" style="width:75%"></div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">People Trained</div>
+      <div class="kpi-value" id="kv3">0</div>
+      <div class="kpi-unit">PERSONNEL</div>
+      <div class="kpi-bar"><div class="kpi-bar-fill" style="width:82%"></div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Avg Satisfaction</div>
+      <div class="kpi-value" id="kv4">0</div>
+      <div class="kpi-unit">OUT OF 10 // AVG SCORE</div>
+      <div class="kpi-bar"><div class="kpi-bar-fill" id="satbar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <!-- Branch panels -->
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-title">People Trained by Branch</div>
+      <div id="branch-bars"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Teaching Hours by Branch</div>
+      <div class="chart-wrap">
+        <canvas id="hoursChart" role="img" aria-label="Bar chart of teaching hours per branch">Hours per branch shown in table below.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Branch table -->
+  <div class="section-label">Branch Intelligence Report</div>
+
+  <table class="branch-table">
+    <thead>
+      <tr>
+        <th>Branch</th>
+        <th>Courses</th>
+        <th>Hours</th>
+        <th>Trained</th>
+        <th>Satisfaction</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="branch-tbody"></tbody>
+  </table>
+
+  <!-- Intel panels -->
+  <div class="section-label">Feedback Intelligence</div>
+
+  <div class="intel-grid">
+    <div class="intel-panel">
+      <div class="intel-title">// Lessons Identified from Feedback</div>
+      <div class="intel-item"><div class="intel-num">01</div><div class="intel-text">Pre-course material distribution needs to be issued at least 5 days prior to maximise learner readiness</div></div>
+      <div class="intel-item"><div class="intel-num">02</div><div class="intel-text">Practical exercises rated significantly higher than lecture-only sessions — ratio needs rebalancing</div></div>
+      <div class="intel-item"><div class="intel-num">03</div><div class="intel-text">Branch D satisfaction dip linked to venue quality, not content — facilities review required</div></div>
+      <div class="intel-item"><div class="intel-num">04</div><div class="intel-text">Post-training follow-up at 30 days is valued but inconsistently delivered across branches</div></div>
+      <div class="intel-item"><div class="intel-num">05</div><div class="intel-text">Learners in Branch B reported courses felt too generic — local contextualisation needed</div></div>
+    </div>
+    <div class="intel-panel">
+      <div class="intel-title">// Improvement Plan — FY 2025–26</div>
+      <div class="intel-item"><div class="intel-num">A</div><div class="intel-text">Standardise pre-course comms protocol with 5-day minimum lead time across all branches</div></div>
+      <div class="intel-item"><div class="intel-num">B</div><div class="intel-text">Redesign core modules to 60/40 practical-to-theory split, piloting in Q1</div></div>
+      <div class="intel-item"><div class="intel-num">C</div><div class="intel-text">Conduct facilities audit for Branch D and identify 3 alternative venues by end of Q1</div></div>
+      <div class="intel-item"><div class="intel-num">D</div><div class="intel-text">Implement mandatory 30-day follow-up tracker with branch lead accountability</div></div>
+      <div class="intel-item"><div class="intel-num">E</div><div class="intel-text">Develop branch-specific case studies and contextual examples for all core courses</div></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>TRAINING DEPT // INTERNAL USE ONLY</span>
+    <span>SAMPLE DATA — REPLACE WITH ACTUALS</span>
+    <span>DASHBOARD v1.0</span>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  // ── DATA — edit this section with your real numbers ──────────────────────
+  const branches = [
+    { name: 'Branch Alpha', courses: 18, hours: 312, trained: 420, sat: 8.7 },
+    { name: 'Branch Beta',  courses: 14, hours: 248, trained: 310, sat: 7.9 },
+    { name: 'Branch Gamma', courses: 21, hours: 380, trained: 510, sat: 9.1 },
+    { name: 'Branch Delta', courses: 11, hours: 190, trained: 220, sat: 7.2 },
+    { name: 'Branch Echo',  courses: 16, hours: 270, trained: 390, sat: 8.4 },
+  ];
+  // ─────────────────────────────────────────────────────────────────────────
+
+  const totals = {
+    courses: branches.reduce((s, b) => s + b.courses, 0),
+    hours:   branches.reduce((s, b) => s + b.hours, 0),
+    trained: branches.reduce((s, b) => s + b.trained, 0),
+    sat:     branches.reduce((s, b) => s + b.sat, 0) / branches.length,
+  };
+
+  function animateCount(el, target, decimals, duration) {
+    const start = performance.now();
+    const step = ts => {
+      const p = Math.min((ts - start) / duration, 1);
+      const ease = p < 0.5 ? 2 * p * p : -1 + (4 - 2 * p) * p;
+      el.textContent = (target * ease).toFixed(decimals);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target.toFixed(decimals);
+    };
+    requestAnimationFrame(step);
+  }
+
+  window.addEventListener('load', () => {
+    animateCount(document.getElementById('kv1'), totals.courses, 0, 1400);
+    animateCount(document.getElementById('kv2'), totals.hours,   0, 1400);
+    animateCount(document.getElementById('kv3'), totals.trained, 0, 1400);
+    animateCount(document.getElementById('kv4'), totals.sat,     1, 1400);
+    document.getElementById('satbar').style.width = (totals.sat / 10 * 100).toFixed(1) + '%';
+
+    setTimeout(() => {
+      document.querySelectorAll('.bar-fill').forEach(el => {
+        el.style.width = el.dataset.pct + '%';
+      });
+    }, 100);
+  });
+
+  // Branch people-trained bars
+  const maxTrained = Math.max(...branches.map(b => b.trained));
+  const barsEl = document.getElementById('branch-bars');
+  branches.forEach(b => {
+    const pct = Math.round(b.trained / maxTrained * 100);
+    barsEl.innerHTML += `
+      <div class="branch-row">
+        <div class="branch-name">${b.name.toUpperCase()}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:0%" data-pct="${pct}"></div></div>
+        <div class="bar-val">${b.trained}</div>
+      </div>`;
+  });
+
+  // Branch table
+  const tbody = document.getElementById('branch-tbody');
+  branches.forEach(b => {
+    const s = b.sat;
+    const badge = s >= 8.5
+      ? '<span class="badge badge-hi">HIGH</span>'
+      : s >= 8.0
+        ? '<span class="badge badge-mid">GOOD</span>'
+        : '<span class="badge badge-lo">REVIEW</span>';
+    tbody.innerHTML += `
+      <tr>
+        <td style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:1px;color:#4ade80">${b.name}</td>
+        <td style="font-family:'Share Tech Mono',monospace">${b.courses}</td>
+        <td style="font-family:'Share Tech Mono',monospace">${b.hours}</td>
+        <td style="font-family:'Share Tech Mono',monospace">${b.trained}</td>
+        <td style="font-family:'Share Tech Mono',monospace">${s.toFixed(1)}/10</td>
+        <td>${badge}</td>
+      </tr>`;
+  });
+
+  // Hours bar chart
+  new Chart(document.getElementById('hoursChart'), {
+    type: 'bar',
+    data: {
+      labels: branches.map(b => b.name.replace('Branch ', '')),
+      datasets: [{
+        label: 'Hours',
+        data: branches.map(b => b.hours),
+        backgroundColor: [
+          'rgba(74,222,128,0.25)',
+          'rgba(74,222,128,0.35)',
+          'rgba(74,222,128,0.50)',
+          'rgba(74,222,128,0.20)',
+          'rgba(74,222,128,0.40)',
+        ],
+        borderColor: '#4ade80',
+        borderWidth: 1,
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: {
+          ticks: { color: '#6ee7b7', font: { family: 'Share Tech Mono', size: 10 } },
+          grid:  { color: 'rgba(74,222,128,0.07)' },
+        },
+        y: {
+          ticks: { color: '#6ee7b7', font: { family: 'Share Tech Mono', size: 10 } },
+          grid:  { color: 'rgba(74,222,128,0.07)' },
+        },
+      },
+    },
+  });
+</script>
 </body>
 </html>
